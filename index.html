@@ -253,7 +253,7 @@
       <a class="nav-link" href="#what-you-get">What you get</a>
       <a class="nav-link" href="#how-it-works">How it works</a>
       <a class="nav-link" href="#faq">FAQ</a>
-      <a class="btn btn-small" href="[STRIPE_LINK]">Get started — €249</a>
+      <a class="btn btn-small" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%E2%82%AC249)">Get started — €249</a>
     </nav>
   </div>
 </header>
@@ -266,7 +266,7 @@
       <h1 id="hero-title">You paid for brand guidelines. <span class="accent">Now make them work.</span></h1>
       <p class="sub">Guardia turns your brand guidelines into files your AI tools follow and a brief your designers will actually read.</p>
       <div class="actions">
-        <a class="btn btn-large" href="[STRIPE_LINK]">Convert my guidelines — €249</a>
+        <a class="btn btn-large" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%E2%82%AC249)">Convert my guidelines — €249</a>
         <span class="note">Delivered within 48 hours.</span>
       </div>
     </div>
@@ -442,7 +442,7 @@ Short sentences. One idea each.
           <p class="total" id="total" aria-live="polite" aria-atomic="true">€0<small>/mo</small></p>
           <p class="was" id="was"></p>
           <p class="count" id="count">No add-ons selected</p>
-          <a class="btn btn-dark" id="waitlist" href="[WAITLIST_FORM]">Join the waitlist</a>
+          <a class="btn btn-dark" id="waitlist" href="mailto:hello@guardiahq.com?subject=Guardia%20add-ons%20waitlist">Join the waitlist</a>
           <p class="fine">We will email you when your add-ons are ready. No payment until then.</p>
         </aside>
       </div>
@@ -518,7 +518,7 @@ Short sentences. One idea each.
     <div class="wrap">
       <h2 class="h2" id="closing-title">Your guidelines are already written. Put them to use.</h2>
       <div class="actions">
-        <a class="btn btn-large" href="[STRIPE_LINK]">Convert my guidelines — €249</a>
+        <a class="btn btn-large" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%E2%82%AC249)">Convert my guidelines — €249</a>
         <span class="note">Delivered within 48 hours.</span>
       </div>
     </div>
@@ -535,7 +535,10 @@ Short sentences. One idea each.
         <li><a href="#what-you-get">What you get</a></li>
         <li><a href="#build">Add-ons</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="mailto:[CONTACT_EMAIL]">Contact</a></li>
+        <li><a href="mailto:hello@guardiahq.com">Contact</a></li>
+        <li><a href="/legal#terms">Terms</a></li>
+        <li><a href="/legal#refunds">Refunds</a></li>
+        <li><a href="/legal#privacy">Privacy</a></li>
       </ul>
     </nav>
     <p>&copy; <span id="year">2026</span> Guardia</p>
@@ -568,7 +571,10 @@ Short sentences. One idea each.
         : selected.map(function (i) { return i.dataset.label; }).join(', ');
 
       var picks = selected.map(function (i) { return i.value; }).join(',');
-      if (picks) {
+      if (picks && baseHref.indexOf('mailto:') === 0) {
+        var labels = selected.map(function (i) { return i.dataset.label; }).join(', ');
+        waitlist.setAttribute('href', baseHref + '&body=' + encodeURIComponent('Please add me to the waitlist for: ' + labels));
+      } else if (picks) {
         var sep = baseHref.indexOf('?') === -1 ? '?' : '&';
         waitlist.setAttribute('href', baseHref + sep + 'addons=' + encodeURIComponent(picks));
       } else {

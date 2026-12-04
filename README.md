@@ -1,9 +1,8 @@
 # guardia-site
 
-Single-page landing site for Guardia: `index.html`, with inline CSS and JS and no build step.
+Landing site for Guardia at guardiahq.com: `index.html` and `legal.html`, with inline CSS and JS and no build step. Vercel deploys `main` to production.
 
-## Placeholders to replace before launch
+## Temporary links to replace
 
-- `[STRIPE_LINK]`: Stripe payment link for the €249 conversion (3 places)
-- `[WAITLIST_FORM]`: waitlist form URL. Chosen add-ons are appended as `?addons=...`
-- `[CONTACT_EMAIL]`: footer contact address
+- €249 buttons (3 places in `index.html`): currently `mailto:hello@guardiahq.com`. Replace with the live Stripe Payment Link.
+- Waitlist button (`#waitlist`): currently a `mailto:` link, and the chosen add-ons go into the email body. Replace with the Tally form URL; the chosen add-ons are then appended as `?addons=...`.
