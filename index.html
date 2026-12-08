@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guardia — Brand guidelines that work</title>
 <meta name="description" content="Guardia converts your brand guidelines into .md files your LLMs can follow and a 2-page brief your designers will read. $249, delivered within 48 hours.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,8 +59,6 @@
     --track-off: var(--line);
     --track-off-border: transparent;
     --track-on: var(--magenta);
-    --arc: var(--pink);
-    --arc-2: var(--magenta);
     --focus: var(--magenta);
 
     --max: 1120px;
@@ -84,7 +83,7 @@
     --pill-bg: var(--magenta); --pill-ink: var(--white);
     --ok-bg: var(--green); --ok-ink: var(--white);
     --track-off: transparent; --track-off-border: var(--magenta);
-    --arc: var(--magenta); --arc-2: var(--magenta);
+   
     color-scheme: dark;
   }
   @media (prefers-color-scheme: dark) {
@@ -100,7 +99,7 @@
       --pill-bg: var(--magenta); --pill-ink: var(--white);
       --ok-bg: var(--green); --ok-ink: var(--white);
       --track-off: transparent; --track-off-border: var(--magenta);
-      --arc: var(--magenta); --arc-2: var(--magenta);
+     
       color-scheme: dark;
     }
   }
@@ -177,7 +176,7 @@
   section.hero { border-top: 0; }
   .grid { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 28px; } }
-  .label { font-size: 14px; font-weight: 600; color: var(--accent); padding-top: 12px; }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding-top: 10px; }
   .h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; max-width: 22ch; }
   .lede { color: var(--muted); margin-top: 18px; max-width: 56ch; font-size: 18px; }
 
@@ -188,10 +187,7 @@
     background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--r-panel);
     padding: clamp(48px, 8vw, 104px) clamp(24px, 5vw, 64px) clamp(48px, 7vw, 88px);
   }
-  .hero-panel .arcs { position: absolute; right: 0; bottom: 0; width: min(32%, 380px); height: 100%; pointer-events: none; }
-  .hero-panel .arcs path { fill: var(--arc); }
   .hero-copy { position: relative; max-width: 640px; }
-  @media (max-width: 1040px) { .hero-panel .arcs { display: none; } }
   .hero h1 {
     font-size: clamp(40px, 6.6vw, 80px);
     line-height: 1.0;
@@ -203,7 +199,8 @@
   .hero .sub { margin-top: 28px; font-size: clamp(18px, 2vw, 21px); line-height: 1.45; color: var(--muted); max-width: 40ch; }
   .hero .actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
   .note { font-size: 15px; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; }
-  .note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mark); }
+  /* Tick in a Guardia Pink circle. White on Pink is 3.82:1, above the 3:1 minimum for icons */
+  .note::before { content: ""; flex: none; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='9' fill='%23EF3B6A'/%3E%3Cpath d='M5.2 9.3l2.5 2.4 5-5.2' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
   .hero .note { flex-basis: 100%; margin-top: 6px; }
 
   /* Problem */
@@ -304,7 +301,7 @@
   /* Audience */
   .audience { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 1px solid var(--ink); }
   .audience li { padding: 24px 24px 0 0; }
-  .audience h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+  .audience h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: var(--accent); }
   .audience p { color: var(--muted); margin-top: 8px; font-size: 16px; }
   @media (max-width: 960px) { .audience { grid-template-columns: 1fr 1fr; row-gap: 12px; } }
   @media (max-width: 560px) { .audience { grid-template-columns: 1fr; } .audience li { padding: 22px 0; border-bottom: 1px solid var(--rule); } .audience li:last-child { border-bottom: 0; } }
@@ -338,18 +335,33 @@
   footer a { text-decoration: none; }
   footer a:hover { color: var(--link); text-decoration: underline; }
   footer .wordmark { font-size: 20px; }
+
+  /* Night mode button */
+  .theme-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; background: transparent; color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; cursor: pointer; transition: border-color .15s ease; }
+  .theme-toggle:hover { border-color: var(--ink); }
+  .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-toggle .i-sun { display: none; }
+  :root[data-theme=dark] .theme-toggle .i-sun { display: block; }
+  :root[data-theme=dark] .theme-toggle .i-moon { display: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .theme-toggle .i-sun { display: block; } :root:not([data-theme=light]) .theme-toggle .i-moon { display: none; } }
 </style>
+<script>
+  /* Apply a saved light or dark choice before the page draws, so it doesn't flash */
+  (function () { try { var t = localStorage.getItem('guardia-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="Guardia, back to top"><span class="mark" aria-hidden="true"></span>Guardia</a>
+    <a class="wordmark" href="#top" aria-label="Guardia, back to top">Guardia</a>
     <nav class="nav" aria-label="Main">
       <a class="nav-link" href="#what-you-get">What you get</a>
       <a class="nav-link" href="#how-it-works">How it works</a>
       <a class="nav-link" href="#faq">FAQ</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
       <a class="btn btn-small" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%24249)">Get started — $249</a>
     </nav>
   </div>
@@ -361,7 +373,6 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap">
      <div class="hero-panel">
-      <svg class="arcs" viewBox="0 0 520 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"><path d="M520 150 C 330 190 190 330 150 520 L 520 520 Z"/></svg>
       <div class="hero-copy">
       <h1 id="hero-title">You paid for brand guidelines. <span class="accent">Now make them work.</span></h1>
       <p class="sub">Guardia turns your brand guidelines into files your AI tools follow and a brief your designers will actually read.</p>
@@ -380,7 +391,7 @@
     <div class="wrap grid">
       <h2 class="label" id="problem-title">The problem</h2>
       <ol class="problem-lines">
-        <li><span class="n" aria-hidden="true">01</span><span>Your guidelines sit in an 80-page PDF that nobody opens.</span></li>
+        <li><span class="n" aria-hidden="true">01</span><span>Your guidelines sit in a 20-page PDF that nobody opens.</span></li>
         <li><span class="n" aria-hidden="true">02</span><span>Your team writes with AI tools that have never read them.</span></li>
         <li><span class="n" aria-hidden="true">03</span><span>So the brand drifts a little more with every brief, post and prompt.</span></li>
       </ol>
@@ -691,6 +702,24 @@ Short sentences. One idea each.
     update();
 
     document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+<script>
+  (function () {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var root = document.documentElement;
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; }
+    function label() { var d = isDark(); b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); b.setAttribute('aria-pressed', d ? 'true' : 'false'); }
+    b.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('guardia-theme', next); } catch (e) {}
+      label();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', label);
+    label();
   })();
 </script>
 </body>
