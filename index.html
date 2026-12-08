@@ -179,6 +179,8 @@
     --track-off-border: transparent;
     --track-on: var(--magenta);
     --focus: var(--magenta);
+    --ask-bg: var(--white);            /* magenta text 5.64:1 */
+    --ask-ink: var(--magenta);
 
     --max: 1120px;
     --gutter: clamp(20px, 5vw, 40px);
@@ -200,6 +202,7 @@
     --card-bg: var(--black); --card-border: var(--magenta); --card-shadow: none;
     --code-bg: var(--black); --code-border: var(--magenta); --code-muted: var(--white); --code-mark: var(--white);
     --pill-bg: var(--magenta); --pill-ink: var(--white);
+    --ask-bg: var(--magenta); --ask-ink: var(--white);
     --ok-bg: var(--green); --ok-ink: var(--white);
     --track-off: transparent; --track-off-border: var(--magenta);
    
@@ -216,6 +219,7 @@
       --card-bg: var(--black); --card-border: var(--magenta); --card-shadow: none;
       --code-bg: var(--black); --code-border: var(--magenta); --code-muted: var(--white); --code-mark: var(--white);
       --pill-bg: var(--magenta); --pill-ink: var(--white);
+      --ask-bg: var(--magenta); --ask-ink: var(--white);
       --ok-bg: var(--green); --ok-ink: var(--white);
       --track-off: transparent; --track-off-border: var(--magenta);
      
@@ -445,6 +449,15 @@
   .closing { border-top: 0; padding-top: 0; }
   .closing .h2 { max-width: 18ch; }
   .closing .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+
+
+  /* Ask an AI: pills that open the visitor's AI assistant with a prepared question */
+  .ask-ai { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .ask-ai p { color: var(--muted); font-size: 16px; }
+  .ask-ai ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .ask-ai a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ask-bg); color: var(--ask-ink); font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .15s ease, color .15s ease; }
+  .ask-ai a:hover { background: var(--btn-hover-bg); color: var(--btn-hover-ink); }
+  .ask-ai a span[aria-hidden] { font-size: .9em; }
 
   /* Footer */
   footer { border-top: 1px solid var(--rule); padding: 40px 0 48px; font-size: 14px; color: var(--muted); }
@@ -753,6 +766,16 @@ Short sentences. One idea each.
       <div class="actions">
         <a class="btn btn-large" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%24249)">Convert my guidelines — $249 <span class="arrow" aria-hidden="true">→</span></a>
         <span class="note">Delivered within 48 hours.</span>
+      </div>
+      <div class="ask-ai">
+        <p id="ask-ai-title">Or ask an AI if Guardia fits your team:</p>
+        <ul aria-labelledby="ask-ai-title">
+          <li><a href="https://chatgpt.com/?q=I%27m%20looking%20at%20Guardia%20%28guardiahq.com%29.%20Based%20on%20the%20site%2C%20what%20would%20my%20team%20get%2C%20how%20would%20it%20help%20us%20keep%20our%20brand%20consistent%20when%20we%20use%20AI%20tools%2C%20and%20is%20it%20worth%20%24249%3F" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://claude.ai/new?q=I%27m%20looking%20at%20Guardia%20%28guardiahq.com%29.%20Based%20on%20the%20site%2C%20what%20would%20my%20team%20get%2C%20how%20would%20it%20help%20us%20keep%20our%20brand%20consistent%20when%20we%20use%20AI%20tools%2C%20and%20is%20it%20worth%20%24249%3F" target="_blank" rel="noopener">Claude <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.perplexity.ai/search?q=I%27m%20looking%20at%20Guardia%20%28guardiahq.com%29.%20Based%20on%20the%20site%2C%20what%20would%20my%20team%20get%2C%20how%20would%20it%20help%20us%20keep%20our%20brand%20consistent%20when%20we%20use%20AI%20tools%2C%20and%20is%20it%20worth%20%24249%3F" target="_blank" rel="noopener">Perplexity <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.google.com/search?udm=50&amp;q=I%27m%20looking%20at%20Guardia%20%28guardiahq.com%29.%20Based%20on%20the%20site%2C%20what%20would%20my%20team%20get%2C%20how%20would%20it%20help%20us%20keep%20our%20brand%20consistent%20when%20we%20use%20AI%20tools%2C%20and%20is%20it%20worth%20%24249%3F" target="_blank" rel="noopener">Google AI <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://grok.com/?q=I%27m%20looking%20at%20Guardia%20%28guardiahq.com%29.%20Based%20on%20the%20site%2C%20what%20would%20my%20team%20get%2C%20how%20would%20it%20help%20us%20keep%20our%20brand%20consistent%20when%20we%20use%20AI%20tools%2C%20and%20is%20it%20worth%20%24249%3F" target="_blank" rel="noopener">Grok <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
       </div>
      </div>
     </div>
