@@ -1,0 +1,39 @@
+# Guardia
+
+> Guardia turns a company's existing brand guidelines into AI-ready Markdown files that AI tools can follow, and a practical 2-page brief that designers will actually use. One-time price $249, delivered within 48 hours.
+
+## What you get
+
+- A set of .md files for AI tools (Claude, ChatGPT, Gemini, or any tool that takes custom instructions or files):
+  - tone.md: tone of voice
+  - constraints.md: constraints and rules
+  - banned.md: banned phrases
+  - never.md: what the brand never says
+- A 2-page brief for designers: visual references that matter (page 1), core tone and approved phrases (page 2). Easy to share with freelancers and agencies.
+
+Both come from the guidelines the customer already has. Nothing is invented.
+
+## How it works
+
+1. Upload: send your brand guidelines after checkout. PDF, slides or a shared doc all work.
+2. We convert: Guardia extracts the rules, tone and references, and rewrites them for LLMs and for designers.
+3. Download: within 48 hours you get the .md files and the 2-page brief.
+
+## Pricing
+
+- Conversion: $249, one-time payment, not a subscription.
+- Monthly add-ons (in development, waitlist only, nothing charged today): Living guidelines ($19/mo), Connect to Claude & ChatGPT ($19/mo), Image prompts ($29/mo), Marketing tokens ($19/mo). All four as a bundle: $59/mo.
+
+## Who it's for
+
+Heads of marketing, brand managers, agencies and founders who own a brand and need to keep it consistent across AI tools and design work.
+
+## Privacy
+
+Customer files are used only to produce the deliverables, never to train models, and are deleted after delivery.
+
+## Links
+
+- Website: https://guardiahq.com/
+- Terms, refunds and privacy: https://guardiahq.com/legal
+- Contact: hello@guardiahq.com
