@@ -1,6 +1,6 @@
 # Guardia
 
-> Guardia turns a company's existing brand guidelines into AI-ready Markdown files that AI tools can follow, and a practical 2-page brief that designers will actually use. One-time price $249, delivered within 48 hours.
+> Guardia turns a company's existing brand guidelines into AI-ready Markdown files that AI tools can follow, and a practical 2-page brief that designers will actually use. One-time price $499, delivered within 48 hours.
 
 ## What you get
 
@@ -21,7 +21,7 @@ Both come from the guidelines the customer already has. Nothing is invented.
 
 ## Pricing
 
-- Conversion: $249, one-time payment, not a subscription.
+- Conversion: $499, one-time payment, not a subscription.
 - Monthly add-ons (in development, waitlist only, nothing charged today): Living guidelines ($19/mo), Connect to Claude & ChatGPT ($19/mo), Image prompts ($29/mo), Marketing tokens ($19/mo). All four as a bundle: $59/mo.
 
 ## Who it's for
