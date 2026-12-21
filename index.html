@@ -111,6 +111,14 @@
       "@type": "Answer",
       "text": "They are in development. Join the waitlist and we will email you when the ones you picked are ready."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you help with more than the files?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Cecilia, who runs Guardia, also works directly with founders, teams and agencies on brand management, brand QA, creative strategy, AI workflows, marketing ops and localisation. These services are separate from the $499 conversion. Email cm.ceciliamoores@gmail.com."
+     }
     }
    ]
   }
@@ -143,6 +151,7 @@
     --accent: var(--magenta);          /* small accent text: 5.64:1 on white */
     --headline-accent: var(--magenta);
     --link: var(--magenta);
+    --portfolio-blue: #2B50F6;
     --mark: var(--pink);
     --wordmark: var(--magenta);
     --btn-bg: var(--magenta);          /* white text 5.64:1 */
@@ -187,7 +196,7 @@
      outlines, dividers, marks and large text, never for small text. */
   :root[data-theme=dark] {
     --bg: var(--black); --ink: var(--white); --muted: var(--white); --rule: var(--magenta);
-    --accent: var(--white); --link: var(--white); --mark: var(--magenta);
+    --accent: var(--white); --link: var(--white); --mark: var(--magenta); --portfolio-blue: #7B8CFF;
     --btn-hover-bg: var(--white); --btn-hover-ink: var(--black);
     --btn2-bg: transparent; --btn2-ink: var(--white); --btn2-border: var(--magenta);
     --btn-dark-bg: var(--white); --btn-dark-ink: var(--black);
@@ -204,7 +213,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme=light]) {
       --bg: var(--black); --ink: var(--white); --muted: var(--white); --rule: var(--magenta);
-      --accent: var(--white); --link: var(--white); --mark: var(--magenta);
+      --accent: var(--white); --link: var(--white); --mark: var(--magenta); --portfolio-blue: #7B8CFF;
       --btn-hover-bg: var(--white); --btn-hover-ink: var(--black);
       --btn2-bg: transparent; --btn2-ink: var(--white); --btn2-border: var(--magenta);
       --btn-dark-bg: var(--white); --btn-dark-ink: var(--black);
@@ -221,7 +230,7 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; } /* sticky header height */
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 
   body {
@@ -337,6 +346,20 @@
   .hv-brief { position: absolute; right: 0; bottom: 0; width: 190px; box-shadow: 0 12px 32px rgba(194,24,126,.14); transform: rotate(-3deg); }
   .hv-brief .page { box-shadow: 0 12px 32px rgba(194,24,126,.16); }
 
+  .problem-close { grid-column: 2; margin-top: 32px; font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; letter-spacing: -0.02em; }
+  @media (max-width: 860px) { .problem-close { grid-column: auto; } }
+  .founder .leadin { font-size: 15px; color: var(--muted); margin-top: 48px; }
+  .founder h3 { font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; color: var(--magenta); margin-top: 6px; } /* bold 19px = large text: 5.64:1 light, 3.51:1 dark (AA large) */
+  .founder .services { margin-top: 24px; border-top: 1px solid var(--rule); max-width: 72ch; }
+  .founder .services li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+  .founder .services strong { display: block; color: var(--ink); font-weight: 700; }
+  .founder .services span { display: block; color: var(--muted); margin-top: 4px; }
+  .founder-email { margin-top: 28px; }
+  .founder-email a { color: var(--magenta); font-size: 19px; font-weight: 700; text-decoration: none; } /* bold 19px = large text: 5.64:1 light, 3.51:1 dark */
+  .founder-email a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .founder-link { margin-top: 16px; font-size: 16px; color: var(--muted); }
+  .founder-link a { color: var(--portfolio-blue); font-weight: 600; white-space: nowrap; text-underline-offset: 3px; } /* cecilia-moores.xyz cobalt: #2B50F6 5.86:1 light, #7B8CFF 6.63:1 dark */
+
   /* Problem */
   .problem-lines { display: grid; gap: 0; }
   .problem-lines li {
@@ -429,7 +452,8 @@
   .summary .count { font-size: 15px; color: var(--muted); margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
   .summary .btn { width: 100%; margin-top: 20px; }
   .summary .fine { font-size: 13px; color: var(--muted); margin-top: 14px; }
-  .bundle-hint { margin-top: 24px; font-size: 15px; color: var(--muted); }
+  .addons-note { margin-top: 24px; font-size: 15px; color: var(--ink); font-weight: 600; }
+  .bundle-hint { margin-top: 8px; font-size: 15px; color: var(--muted); }
   .bundle-hint strong { color: var(--ink); font-weight: 600; }
 
   /* Audience */
@@ -503,6 +527,7 @@
     <nav class="nav" aria-label="Main">
       <a class="nav-link" href="#what-you-get">What you get</a>
       <a class="nav-link" href="#how-it-works">How it works</a>
+      <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#faq">FAQ</a>
       <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
       <a class="btn btn-small" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%24499)">Get started — $499</a>
@@ -554,9 +579,10 @@ Short sentences. One idea each.
       <h2 class="label" id="problem-title">The problem</h2>
       <ol class="problem-lines">
         <li><span class="n" aria-hidden="true">01</span><span>Your guidelines sit in a 20-page PDF that nobody opens.</span></li>
-        <li><span class="n" aria-hidden="true">02</span><span>Your team writes with AI tools that have never read them.</span></li>
-        <li><span class="n" aria-hidden="true">03</span><span>So the brand drifts a little more with every brief, post and prompt.</span></li>
+        <li><span class="n" aria-hidden="true">02</span><span>AI tools need rules: what to say, what never to say. Your guidelines give them adjectives.</span></li>
+        <li><span class="n" aria-hidden="true">03</span><span>Designers, agencies and freelancers need references they can work from. They get a rulebook they skim once.</span></li>
       </ol>
+      <p class="problem-close">Brand guidelines are a starting point, not a system.</p>
     </div>
   </section>
 
@@ -597,7 +623,7 @@ Short sentences. One idea each.
         <article class="card" aria-labelledby="card-design">
           <p class="for">For your designers</p>
           <h3 id="card-design">A 2-page brief</h3>
-          <p class="desc">Only what matters when someone opens a blank file. Easy to share with freelancers and agencies.</p>
+          <p class="desc">Only what matters when someone opens a blank file. Less time decoding the PDF, more time designing. Easy to share with freelancers and agencies.</p>
           <ul class="items">
             <li><span>Visual references that matter</span><span>Page 1</span></li>
             <li><span>Core tone</span><span>Page 2</span></li>
@@ -660,7 +686,7 @@ Short sentences. One idea each.
       <div class="grid">
         <p class="label">Build your own Guardia</p>
         <div>
-          <h2 class="h2" id="build-title">Keep your brand working after day one.</h2>
+          <h2 class="h2" id="build-title">Much more to come: a live brand platform that keeps every tool, team and freelancer on brand.</h2>
           <p class="lede">These monthly add-ons are in development. Pick the ones you would use and join the waitlist. Nothing is charged today.</p>
         </div>
       </div>
@@ -673,7 +699,7 @@ Short sentences. One idea each.
               <label>
                 <span class="name-wrap">
                   <span class="name">Living guidelines <span class="tag">Coming soon</span></span>
-                  <span class="what">Your files stay current as your brand changes.</span>
+                  <span class="what">Your guidelines stay current, answer your team's questions, and connect to Claude and ChatGPT.</span>
                 </span>
                 <span class="price">$19<small>/mo</small></span>
                 <span class="switch"><input type="checkbox" role="switch" name="addon" value="living-guidelines" data-price="19" data-label="Living guidelines"><span class="track" aria-hidden="true"></span></span>
@@ -682,35 +708,36 @@ Short sentences. One idea each.
             <li class="option">
               <label>
                 <span class="name-wrap">
-                  <span class="name">Connect to Claude &amp; ChatGPT <span class="tag">Coming soon</span></span>
-                  <span class="what">Your guidelines load into your team's AI tools automatically.</span>
-                </span>
-                <span class="price">$19<small>/mo</small></span>
-                <span class="switch"><input type="checkbox" role="switch" name="addon" value="connect" data-price="19" data-label="Connect to Claude & ChatGPT"><span class="track" aria-hidden="true"></span></span>
-              </label>
-            </li>
-            <li class="option">
-              <label>
-                <span class="name-wrap">
                   <span class="name">Image prompts <span class="tag">Coming soon</span></span>
                   <span class="what">Prompts for image tools that match your visual style.</span>
                 </span>
-                <span class="price">$29<small>/mo</small></span>
-                <span class="switch"><input type="checkbox" role="switch" name="addon" value="image-prompts" data-price="29" data-label="Image prompts"><span class="track" aria-hidden="true"></span></span>
+                <span class="price">$9<small>/mo</small></span>
+                <span class="switch"><input type="checkbox" role="switch" name="addon" value="image-prompts" data-price="9" data-label="Image prompts"><span class="track" aria-hidden="true"></span></span>
               </label>
             </li>
             <li class="option">
               <label>
                 <span class="name-wrap">
-                  <span class="name">Marketing tokens <span class="tag">Coming soon</span></span>
-                  <span class="what">Colours, type and spacing as tokens for your tools and templates.</span>
+                  <span class="name">Project briefs <span class="tag">Coming soon</span></span>
+                  <span class="what">A designer-ready brief for each new project, built from your guidelines.</span>
                 </span>
-                <span class="price">$19<small>/mo</small></span>
-                <span class="switch"><input type="checkbox" role="switch" name="addon" value="marketing-tokens" data-price="19" data-label="Marketing tokens"><span class="track" aria-hidden="true"></span></span>
+                <span class="price">$9<small>/mo</small></span>
+                <span class="switch"><input type="checkbox" role="switch" name="addon" value="project-briefs" data-price="9" data-label="Project briefs"><span class="track" aria-hidden="true"></span></span>
+              </label>
+            </li>
+            <li class="option">
+              <label>
+                <span class="name-wrap">
+                  <span class="name">Brand review agent <span class="tag">Coming soon</span></span>
+                  <span class="what">Checks copy and designs against your guidelines before they go out.</span>
+                </span>
+                <span class="price">$29<small>/mo</small></span>
+                <span class="switch"><input type="checkbox" role="switch" name="addon" value="brand-review-agent" data-price="29" data-label="Brand review agent"><span class="track" aria-hidden="true"></span></span>
               </label>
             </li>
           </ul>
-          <p class="bundle-hint">Select all four for the bundle: <strong>$59/mo</strong>.</p>
+          <p class="addons-note">Start with Living guidelines. Add the rest when you need them.</p>
+          <p class="bundle-hint">Select all four for the bundle: <strong>$49/mo</strong>.</p>
         </fieldset>
 
         <aside class="summary" aria-labelledby="summary-title">
@@ -730,30 +757,52 @@ Short sentences. One idea each.
     <div class="wrap">
       <div class="grid">
         <p class="label">Who it's for</p>
-        <h2 class="h2" id="who-title">For anyone who owns a brand and has to keep it consistent.</h2>
+        <h2 class="h2" id="who-title">For anyone who owns a brand and wants it to compound, not drift.</h2>
       </div>
       <ul class="audience">
         <li>
           <h3>Heads of marketing</h3>
-          <p>Your team uses AI every day. Make sure it writes like you.</p>
+          <p>More content, more tools, more hands. One brand that holds across all of it.</p>
         </li>
         <li>
           <h3>Brand managers</h3>
-          <p>Stop answering the same questions. Send the brief instead.</p>
+          <p>Fewer feedback rounds. Every tool and freelancer starts on brand.</p>
         </li>
         <li>
           <h3>Agencies</h3>
-          <p>Hand clients guidelines they will use, not just file away.</p>
+          <p>Keep clients happy with on-brand work from the first draft.</p>
         </li>
         <li>
           <h3>Founders</h3>
-          <p>You invested in a brand. Get it into every tool you use.</p>
+          <p>You invested in a brand. Make sure every AI tool, hire and freelancer uses it.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- 7. FAQ -->
+  <!-- 7. Who's behind Guardia -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap grid">
+      <p class="label">Who's behind Guardia</p>
+      <div class="founder">
+        <h2 class="h2" id="about-title">Hi, I'm Cecilia.</h2>
+        <p class="lede">I've spent 10+ years in brand and creative ops, managing creative work for 15+ brands. I've written the briefs, reviewed the work and seen where it breaks. It's rarely the talent. It's usually the context: what the brand means never reaches the person, or the tool, doing the work. Guardia fixes that layer.</p>
+        <p class="leadin">Need help running your brand?</p>
+        <h3>I also work directly with founders, teams and agencies.</h3>
+        <ul class="services">
+          <li><strong>Fractional brand management</strong><span>I look after your brand day to day, across teams, freelancers and agencies.</span></li>
+          <li><strong>Brand QA and creative strategy</strong><span>I review ads and content before they go live, including AI-generated work, and help shape what gets made next.</span></li>
+          <li><strong>AI brand workflows</strong><span>I set up your brand context, AI assistants and asset library, and train your designers to use them.</span></li>
+          <li><strong>Brand and marketing ops</strong><span>I organise your briefs, calendars, approvals and reporting in one place, in Notion or the tools your team already uses.</span></li>
+          <li><strong>Localisation</strong><span>I adapt your brand for new markets in English, Spanish and French.</span></li>
+        </ul>
+        <p class="founder-email"><a href="mailto:cm.ceciliamoores@gmail.com?subject=Help%20with%20my%20brand">→ Email me about your brand</a></p>
+        <p class="founder-link">Need positioning, go-to-market or campaigns? <a href="https://cecilia-moores.xyz/" target="_blank" rel="noopener">See my work → cecilia-moores.xyz<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
   <section id="faq" aria-labelledby="faq-title">
     <div class="wrap grid">
       <p class="label">FAQ</p>
@@ -784,6 +833,10 @@ Short sentences. One idea each.
             <summary>When will the add-ons be available?</summary>
             <p>They are in development. Join the waitlist and we will email you when the ones you picked are ready.</p>
           </details>
+          <details>
+            <summary>Can you help with more than the files?</summary>
+            <p>Yes. Cecilia, who runs Guardia, also works directly with founders, teams and agencies on brand management, brand QA, creative strategy, AI workflows, marketing ops and localisation. These services are separate from the $499 conversion. Email <a href="mailto:cm.ceciliamoores@gmail.com">cm.ceciliamoores@gmail.com</a>.</p>
+          </details>
         </div>
       </div>
     </div>
@@ -793,7 +846,7 @@ Short sentences. One idea each.
   <section class="closing" aria-labelledby="closing-title">
     <div class="wrap">
      <div class="closing-panel">
-      <h2 class="h2" id="closing-title">Your guidelines are already written. Put them to use.</h2>
+      <h2 class="h2" id="closing-title">Your guidelines look great. Now put them to work.</h2>
       <div class="actions">
         <a class="btn btn-large" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%24499)">Convert my guidelines — $499 <span class="arrow" aria-hidden="true">→</span></a>
         <span class="note">Delivered within 48 hours.</span>
@@ -835,7 +888,7 @@ Short sentences. One idea each.
 
 <script>
   (function () {
-    var PRICES_TOTAL_BUNDLE = 59;
+    var PRICES_TOTAL_BUNDLE = 49;
     var inputs = Array.prototype.slice.call(document.querySelectorAll('input[name="addon"]'));
     var totalEl = document.getElementById('total');
     var wasEl = document.getElementById('was');
@@ -851,7 +904,7 @@ Short sentences. One idea each.
 
       totalEl.innerHTML = '$' + total + '<small>/mo</small>';
       wasEl.innerHTML = bundle
-        ? '<s aria-label="Was $' + sum + ' per month">$' + sum + '/mo</s><span class="save">Bundle price, save 30%</span>'
+        ? '<s aria-label="Was $' + sum + ' per month">$' + sum + '/mo</s><span class="save">Bundle price, save ' + Math.round((sum - PRICES_TOTAL_BUNDLE) / sum * 100) + '%</span>'
         : '';
 
       countEl.textContent = selected.length === 0
