@@ -347,6 +347,16 @@
   .problem-lines li:first-child { padding-top: 0; }
   .problem-lines li:last-child { border-bottom: 0; padding-bottom: 0; }
   .problem-lines .n { font-size: 15px; font-weight: 600; color: var(--accent); padding-top: 9px; font-variant-numeric: tabular-nums; }
+  .problem-close { grid-column: 2; margin-top: 36px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  @media (max-width: 860px) { .problem-close { grid-column: 1; } }
+  .about h3 { margin-top: 44px; font-size: 22px; letter-spacing: -0.02em; }
+  .about h3 + p { margin-top: 10px; color: var(--muted); }
+  .services { margin-top: 18px; display: grid; gap: 0; max-width: 64ch; }
+  .services li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .services li:last-child { border-bottom: 0; }
+  .services strong { font-weight: 600; }
+  .about-link { margin-top: 28px; }
+  .about-link a { color: var(--link); font-weight: 600; text-underline-offset: 3px; }
   @media (max-width: 560px) { .problem-lines li { grid-template-columns: 32px 1fr; } }
 
   /* Deliverables */
@@ -554,9 +564,10 @@ Short sentences. One idea each.
       <h2 class="label" id="problem-title">The problem</h2>
       <ol class="problem-lines">
         <li><span class="n" aria-hidden="true">01</span><span>Your guidelines sit in a 20-page PDF that nobody opens.</span></li>
-        <li><span class="n" aria-hidden="true">02</span><span>Your team writes with AI tools that have never read them.</span></li>
-        <li><span class="n" aria-hidden="true">03</span><span>So the brand drifts a little more with every brief, post and prompt.</span></li>
+        <li><span class="n" aria-hidden="true">02</span><span>AI tools need rules: what to say, what never to say. Your guidelines give them adjectives.</span></li>
+        <li><span class="n" aria-hidden="true">03</span><span>Designers, agencies and freelancers need references they can work from. They get a rulebook they skim once.</span></li>
       </ol>
+      <p class="problem-close">Brand guidelines are a starting point, not a system.</p>
     </div>
   </section>
 
@@ -597,7 +608,7 @@ Short sentences. One idea each.
         <article class="card" aria-labelledby="card-design">
           <p class="for">For your designers</p>
           <h3 id="card-design">A 2-page brief</h3>
-          <p class="desc">Only what matters when someone opens a blank file. Easy to share with freelancers and agencies.</p>
+          <p class="desc">Only what matters when someone opens a blank file. Less time decoding the PDF, more time designing. Easy to share with freelancers and agencies.</p>
           <ul class="items">
             <li><span>Visual references that matter</span><span>Page 1</span></li>
             <li><span>Core tone</span><span>Page 2</span></li>
@@ -660,7 +671,7 @@ Short sentences. One idea each.
       <div class="grid">
         <p class="label">Build your own Guardia</p>
         <div>
-          <h2 class="h2" id="build-title">Keep your brand working after day one.</h2>
+          <h2 class="h2" id="build-title">Much more to come: a live brand platform that keeps every tool, team and freelancer on brand.</h2>
           <p class="lede">These monthly add-ons are in development. Pick the ones you would use and join the waitlist. Nothing is charged today.</p>
         </div>
       </div>
@@ -730,30 +741,51 @@ Short sentences. One idea each.
     <div class="wrap">
       <div class="grid">
         <p class="label">Who it's for</p>
-        <h2 class="h2" id="who-title">For anyone who owns a brand and has to keep it consistent.</h2>
+        <h2 class="h2" id="who-title">For anyone who owns a brand and wants it to compound, not drift.</h2>
       </div>
       <ul class="audience">
         <li>
           <h3>Heads of marketing</h3>
-          <p>Your team uses AI every day. Make sure it writes like you.</p>
+          <p>More content, more tools, more hands. One brand that holds across all of it.</p>
         </li>
         <li>
           <h3>Brand managers</h3>
-          <p>Stop answering the same questions. Send the brief instead.</p>
+          <p>Fewer feedback rounds. Every tool and freelancer starts on brand.</p>
         </li>
         <li>
           <h3>Agencies</h3>
-          <p>Hand clients guidelines they will use, not just file away.</p>
+          <p>Keep clients happy with on-brand work from the first draft.</p>
         </li>
         <li>
           <h3>Founders</h3>
-          <p>You invested in a brand. Get it into every tool you use.</p>
+          <p>You invested in a brand. Make sure every AI tool, hire and freelancer uses it.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- 7. FAQ -->
+  <!-- 7. Who's behind Guardia -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap grid">
+      <p class="label">Who's behind Guardia</p>
+      <div class="about">
+        <h2 class="h2" id="about-title">Hi, I'm Cecilia.</h2>
+        <p class="lede">I've spent 10+ years in brand and creative ops, managing creative work for 20+ brands. I've written the briefs, reviewed the work and seen where it breaks. It's rarely the talent. It's usually the context: what the brand means never reaches the person, or the tool, doing the work. Guardia fixes that layer.</p>
+        <h3>Need a hand beyond the files?</h3>
+        <p>I also work with founders, teams and agencies directly:</p>
+        <ul class="services">
+          <li><strong>Fractional brand management:</strong> I look after your brand day to day, across teams, freelancers and agencies.</li>
+          <li><strong>Brand QA and creative strategy:</strong> I review ads and content before they go live, including AI-generated work, and help shape what gets made next.</li>
+          <li><strong>AI brand workflows:</strong> I set up your brand context, AI assistants and asset library, and train your designers to use them.</li>
+          <li><strong>Brand and marketing ops:</strong> I organise your briefs, calendars, approvals and reporting in one place, in Notion or the tools your team already uses.</li>
+          <li><strong>Localisation:</strong> I adapt your brand for new markets in English, Spanish and French.</li>
+        </ul>
+        <p class="about-link">Need positioning, go-to-market or campaigns? <a href="https://cecilia-moores.xyz/">See my work → cecilia-moores.xyz</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
   <section id="faq" aria-labelledby="faq-title">
     <div class="wrap grid">
       <p class="label">FAQ</p>
@@ -793,7 +825,7 @@ Short sentences. One idea each.
   <section class="closing" aria-labelledby="closing-title">
     <div class="wrap">
      <div class="closing-panel">
-      <h2 class="h2" id="closing-title">Your guidelines are already written. Put them to use.</h2>
+      <h2 class="h2" id="closing-title">Your guidelines look great. Now put them to work.</h2>
       <div class="actions">
         <a class="btn btn-large" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%24499)">Convert my guidelines — $499 <span class="arrow" aria-hidden="true">→</span></a>
         <span class="note">Delivered within 48 hours.</span>
