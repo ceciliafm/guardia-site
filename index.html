@@ -230,7 +230,7 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; } /* sticky header height */
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 
   body {
@@ -527,6 +527,7 @@
     <nav class="nav" aria-label="Main">
       <a class="nav-link" href="#what-you-get">What you get</a>
       <a class="nav-link" href="#how-it-works">How it works</a>
+      <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#faq">FAQ</a>
       <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
       <a class="btn btn-small" href="mailto:hello@guardiahq.com?subject=Guardia%20conversion%20(%24499)">Get started — $499</a>
