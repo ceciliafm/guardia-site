@@ -9,7 +9,7 @@
   - constraints.md: constraints and rules
   - banned.md: banned phrases
   - never.md: what the brand never says
-- A 2-page brief for designers: visual references that matter (page 1), core tone and approved phrases (page 2). Easy to share with freelancers and agencies.
+- A 2-page brief for designers: visual references that matter (page 1), core tone and approved phrases (page 2). Less time decoding the PDF, more time designing. Easy to share with freelancers and agencies.
 
 Both come from the guidelines the customer already has. Nothing is invented.
 
@@ -28,6 +28,18 @@ Both come from the guidelines the customer already has. Nothing is invented.
 
 Heads of marketing, brand managers, agencies and founders who own a brand and need to keep it consistent across AI tools and design work.
 
+## Who's behind Guardia
+
+Guardia was founded by Cecilia Moores, who has spent 10+ years in brand and creative ops, managing creative work for 20+ brands. She also works with founders, teams and agencies directly on:
+
+- Fractional brand management: looking after a brand day to day, across teams, freelancers and agencies.
+- Brand QA and creative strategy: reviewing ads and content before they go live, including AI-generated work, and helping shape what gets made next.
+- AI brand workflows: setting up brand context, AI assistants and an asset library, and training designers to use them.
+- Brand and marketing ops: organising briefs, calendars, approvals and reporting in one place, in Notion or the tools a team already uses.
+- Localisation: adapting a brand for new markets in English, Spanish and French.
+
+For positioning, go-to-market or campaigns, see her work at https://cecilia-moores.xyz/
+
 ## Privacy
 
 Customer files are used only to produce the deliverables, never to train models, and are deleted after delivery.
@@ -37,3 +49,4 @@ Customer files are used only to produce the deliverables, never to train models,
 - Website: https://guardiahq.com/
 - Terms, refunds and privacy: https://guardiahq.com/legal
 - Contact: hello@guardiahq.com
+- Founder's portfolio: https://cecilia-moores.xyz/
